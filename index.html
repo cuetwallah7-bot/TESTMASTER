@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>TestMaster Pro — Smart Mock Tests</title>
+    <style>
+        :root {
+            --bg-start: #f0f2f7;
+            --bg-end: #e3e8f0;
+            --surface: #ffffff;
+            --surface-alt: #f7f8fb;
+            --primary: #4f46e5;
+            --primary-dark: #3c35c0;
+            --primary-light: #eef0ff;
+            --primary-glow: rgba(79, 70, 229, 0.22);
+            --accent: #f59e0b;
+            --accent-light: #fef7e6;
+            --accent-dark: #d97706;
+            --danger: #ef4444;
+            --danger-light: #fef2f2;
+            --success: #10b981;
+            --success-light: #ecfdf5;
+            --text: #1a1d2e;
+            --text-secondary: #5b6275;
+            --text-muted: #949bad;
+            --border: #e2e6f0;
+            --border-light: #f0f2f7;
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.03);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.04);
+            --shadow: 0 6px 20px rgba(0, 0, 0, 0.07), 0 2px 6px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.10), 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 24px 56px rgba(0, 0, 0, 0.14);
+            --shadow-glow: 0 0 0 4px rgba(79, 70, 229, 0.10);
+            --radius-sm: 10px;
+            --radius: 16px;
+            --radius-lg: 22px;
+            --radius-xl: 28px;
+            --radius-full: 999px;
+            --nav-height: 74px;
+            --safe-bottom: env(safe-area-inset-bottom, 10px);
+            --font: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, Helvetica, Arial, sans-serif;
+            --transition: 0.22s cubic-bezier(0.33, 0.85, 0.45, 1);
+            --transition-fast: 0.14s cubic-bezier(0.33, 0.85, 0.45, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        body {
+            font-family: var(--font);
+            background: linear-gradient(170deg, #eef0f5 0%, #e3e7f0 30%, #f0f3f8 60%, #e8ecf4 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overscroll-behavior-y: none;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            color: var(--text);
+            line-height: 1.55;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -30%;
+            right: -20%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.04) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -25%;
+            left: -25%;
+            width: 55vw;
+            height: 55vw;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.04) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .app-container {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 10px 13px calc(var(--nav-height) + var(--safe-bottom) + 24px);
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        /* ── SUPPORT BANNER ──────────── */
+        .support-banner {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #3730a3 100%);
+            border-radius: var(--radius-lg);
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow-lg), 0 0 30px rgba(79, 70, 229, 0.18);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            flex-wrap: wrap;
+        }
+        .support-banner:active {
+            transform: scale(0.975);
+            box-shadow: var(--shadow), 0 0 20px rgba(79, 70, 229, 0.12);
+        }
+        .support-banner::after {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .support-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+            animation: floatSupport 3s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+        @keyframes floatSupport {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-7px);
+            }
+        }
+        .support-info {
+            flex: 1;
+            min-width: 140px;
+            position: relative;
+            z-index: 1;
+        }
+        .support-info .support-title {
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: #fff;
+            letter-spacing: -0.2px;
+            margin-bottom: 2px;
+        }
+        .support-info .support-upi {
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #fbbf24;
+            letter-spacing: -0.1px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            display: inline-block;
+            margin-top: 3px;
+        }
+        .support-arrow {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.75);
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+            transition: var(--transition-fast);
+        }
+        .support-banner:active .support-arrow {
+            transform: translateX(3px);
+            color: #fff;
+        }
+
+        /* ── HEADER ──────────────────── */
+        .app-header {
+            text-align: center;
+            padding: 12px 4px 4px;
+            margin-bottom: 6px;
+            position: relative;
+        }
+        .app-header .logo-icon {
+            font-size: 2.6rem;
+            display: block;
+            margin-bottom: 0px;
+            animation: floatLogo 3.2s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(79, 70, 229, 0.18));
+        }
+        @keyframes floatLogo {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-7px);
+            }
+        }
+        .app-header h1 {
+            font-size: 1.55rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 55%, #6366f1 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            margin-top: 0;
+        }
+        .app-header .subtitle {
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            margin-top: -2px;
+        }
+
+        /* ── TELEGRAM ROW ────────────── */
+        .telegram-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .telegram-btn {
+            flex: 1;
+            min-width: 120px;
+            background: #fff;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-full);
+            padding: 11px 14px;
+            font-weight: 700;
+            font-size: 0.78rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            color: #1e1b4b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            box-shadow: var(--shadow-xs);
+            letter-spacing: -0.1px;
+            font-family: var(--font);
+        }
+        .telegram-btn:active {
+            transform: scale(0.95);
+            background: #f0f2fa;
+            border-color: #c7cde0;
+        }
+        .telegram-btn.channel {
+            background: #eef0ff;
+            border-color: #d4d6f8;
+            color: #3730a3;
+        }
+
+        /* ── NOTICE CARD ─────────────── */
+        .notice-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 15px 17px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .notice-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #4f46e5, #6366f1);
+            border-radius: 4px 0 0 4px;
+        }
+        .notice-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 9px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .notice-header .icon {
+            font-size: 1.2rem;
+        }
+        .notice-header h2 {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--text);
+            letter-spacing: -0.2px;
+        }
+        .notices-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            max-height: 190px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .notice-item {
+            background: var(--surface-alt);
+            border-radius: var(--radius-sm);
+            padding: 11px 13px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-light);
+            transition: var(--transition-fast);
+        }
+        .notice-item .notice-title {
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 1px;
+            font-size: 0.83rem;
+        }
+        .notice-item .notice-message {
+            color: var(--text-secondary);
+            font-size: 0.76rem;
+            line-height: 1.4;
+        }
+        .notice-item .notice-date {
+            font-size: 0.64rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        /* ── LOGIN CARD ──────────────── */
+        .login-card {
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            padding: 20px 17px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+        .login-card::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 20px;
+            right: 20px;
+            height: 3px;
+            background: linear-gradient(90deg, #4f46e5, #6366f1, #818cf8);
+            border-radius: 0 0 20px 20px;
+            opacity: 0.5;
+        }
+        .tab-bar {
+            display: flex;
+            gap: 5px;
+            background: #eef0f5;
+            padding: 5px;
+            border-radius: var(--radius-full);
+            margin-bottom: 20px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 10px 5px;
+            border: none;
+            background: transparent;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            letter-spacing: -0.1px;
+            font-family: var(--font);
+        }
+        .tab-btn.active {
+            background: #fff;
+            color: var(--primary);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            font-weight: 700;
+        }
+        .login-form {
+            display: none;
+            animation: fadeSlide 0.3s ease;
+        }
+        .login-form.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .input-group {
+            margin-bottom: 12px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+            letter-spacing: -0.1px;
+        }
+        .input-group label small {
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+        .login-form input {
+            width: 100%;
+            padding: 13px 15px;
+            background: var(--surface-alt);
+            border: 1.8px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 0.88rem;
+            font-family: var(--font);
+            transition: var(--transition);
+            color: var(--text);
+            letter-spacing: -0.1px;
+        }
+        .login-form input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: var(--shadow-glow);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5, #5b52f0);
+            color: #fff;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: var(--transition);
+            letter-spacing: -0.1px;
+            font-family: var(--font);
+            box-shadow: 0 4px 16px rgba(79, 70, 229, 0.28);
+        }
+        .btn-primary:active {
+            transform: scale(0.965);
+            box-shadow: 0 2px 8px rgba(79, 70, 229, 0.18);
+            background: linear-gradient(135deg, #3c35c0, #4a41d8);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1.8px solid var(--primary);
+            width: 100%;
+            padding: 12px;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            font-size: 0.82rem;
+            margin-top: 7px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            letter-spacing: -0.1px;
+        }
+        .btn-outline:active {
+            background: var(--primary-light);
+            transform: scale(0.965);
+        }
+        .contact-btn {
+            background: #1e1b4b;
+            color: #fff;
+            border: none;
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.82rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            margin-top: 9px;
+            text-decoration: none;
+            letter-spacing: -0.1px;
+        }
+        .contact-btn:active {
+            transform: scale(0.965);
+            opacity: 0.88;
+        }
+
+        /* ── DASHBOARD ────────────────── */
+        .dashboard {
+            display: none;
+        }
+        .dashboard.active {
+            display: block;
+            animation: fadeSlide 0.35s ease;
+        }
+        .user-bar {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 13px 16px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .user-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #eef0ff, #dde2ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            box-shadow: var(--shadow-xs);
+        }
+        .user-details .uname {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text);
+            letter-spacing: -0.2px;
+        }
+        .user-details .urole {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            font-weight: 600;
+        }
+        .logout-btn {
+            background: var(--danger);
+            color: #fff;
+            border: none;
+            padding: 9px 20px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.76rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            letter-spacing: -0.1px;
+            white-space: nowrap;
+        }
+        .logout-btn:active {
+            transform: scale(0.94);
+            background: #dc2626;
+        }
+
+        /* ── SCREENS ──────────────────── */
+        .app-screen {
+            display: none;
+            opacity: 0;
+            transform: translateX(10px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .app-screen.active-screen {
+            display: block;
+            opacity: 1;
+            transform: translateX(0);
+            animation: screenIn 0.3s ease;
+        }
+        @keyframes screenIn {
+            from {
+                opacity: 0;
+                transform: translateX(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .nav-header {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 11px 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+        .back-btn {
+            background: #f1f3f7;
+            border: none;
+            font-size: 1.2rem;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--text);
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        .back-btn:active {
+            background: #dde2ed;
+            transform: scale(0.92);
+        }
+        .screen-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+            flex: 1;
+            letter-spacing: -0.2px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .list-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            margin-bottom: 9px;
+            box-shadow: var(--shadow-xs);
+            transition: var(--transition);
+        }
+        .list-item {
+            position: relative;
+            overflow: hidden;
+            padding: 15px 16px;
+            border-bottom: 1px solid #f8f9fc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            background: #fff;
+            transition: var(--transition);
+            gap: 10px;
+        }
+        .list-item:last-child {
+            border-bottom: none;
+        }
+        .list-item:active {
+            background: #f4f6fb;
+            transform: scale(0.982);
+        }
+        .list-item .item-title {
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--text);
+            letter-spacing: -0.2px;
+            flex: 1;
+        }
+        .arrow-icon {
+            font-size: 1.15rem;
+            color: #c4cdda;
+            flex-shrink: 0;
+            transition: var(--transition-fast);
+            font-weight: 700;
+        }
+        .list-item:active .arrow-icon {
+            color: var(--primary);
+            transform: translateX(3px);
+        }
+        .mock-item-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 14px 15px;
+            margin-bottom: 9px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-xs);
+            transition: var(--transition);
+        }
+        .mock-item-card:active {
+            transform: scale(0.982);
+        }
+        .mock-link {
+            background: linear-gradient(135deg, #4f46e5, #5b52f0);
+            color: #fff;
+            padding: 9px 17px;
+            border-radius: var(--radius-full);
+            text-decoration: none;
+            font-size: 0.79rem;
+            font-weight: 700;
+            transition: var(--transition);
+            display: inline-block;
+            white-space: nowrap;
+            letter-spacing: -0.1px;
+            font-family: var(--font);
+            box-shadow: 0 3px 12px rgba(79, 70, 229, 0.22);
+        }
+        .mock-link:active {
+            transform: scale(0.93);
+        }
+        .badge-free {
+            background: var(--success-light);
+            color: #065f46;
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.1px;
+            white-space: nowrap;
+        }
+        .badge-paid {
+            background: var(--accent-light);
+            color: #92400e;
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.1px;
+            white-space: nowrap;
+        }
+
+        /* ── ENHANCED EXAM/SUBJECT CARDS ── */
+        .enhanced-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 14px 15px;
+            margin-bottom: 9px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-xs);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .enhanced-card:active {
+            background: #f8f9ff;
+            transform: scale(0.985);
+            border-color: #d0d5f0;
+        }
+        .enhanced-icon {
+            font-size: 2rem;
+            background: #f0f3ff;
+            padding: 8px;
+            border-radius: 14px;
+            color: var(--primary);
+        }
+        .enhanced-info {
+            flex: 1;
+        }
+        .enhanced-info .title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text);
+            letter-spacing: -0.2px;
+        }
+        .enhanced-info .sub {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        .enhanced-arrow {
+            font-size: 1.3rem;
+            color: #cbd5e1;
+            font-weight: 700;
+        }
+
+        /* ── ADMIN PANEL ──────────────── */
+        .admin-panel {
+            background: #fff;
+            border-radius: var(--radius-xl);
+            padding: 18px 16px;
+            margin-top: 18px;
+            display: none;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+        }
+        .admin-panel.show {
+            display: block;
+            animation: fadeSlide 0.35s ease;
+        }
+        .admin-panel h3 {
+            font-size: 1.05rem;
+            font-weight: 900;
+            margin-bottom: 14px;
+            letter-spacing: -0.3px;
+            color: var(--text);
+        }
+        .admin-section {
+            margin-bottom: 18px;
+            background: var(--surface-alt);
+            border-radius: var(--radius-lg);
+            padding: 15px;
+            border: 1px solid var(--border-light);
+        }
+        .admin-section h4 {
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 9px;
+            letter-spacing: -0.1px;
+        }
+        .admin-section input,
+        .admin-section textarea,
+        .admin-section select {
+            width: 100%;
+            padding: 11px 13px;
+            margin-bottom: 9px;
+            border-radius: var(--radius);
+            border: 1.8px solid var(--border);
+            background: #fff;
+            font-family: var(--font);
+            font-size: 0.83rem;
+            transition: var(--transition);
+            color: var(--text);
+        }
+        .admin-section input:focus,
+        .admin-section textarea:focus,
+        .admin-section select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: var(--shadow-glow);
+        }
+        .admin-section textarea {
+            resize: vertical;
+            min-height: 65px;
+        }
+        .admin-section button {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 11px 17px;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            font-family: var(--font);
+            font-size: 0.83rem;
+            letter-spacing: -0.1px;
+            transition: var(--transition);
+        }
+        .admin-section button:active {
+            transform: scale(0.965);
+            background: var(--primary-dark);
+        }
+        .admin-section button.danger {
+            background: var(--danger);
+        }
+        .admin-section button.danger:active {
+            background: #dc2626;
+        }
+        .user-item {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 11px 13px;
+            margin-bottom: 7px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            border: 1px solid var(--border-light);
+            font-size: 0.78rem;
+            align-items: center;
+        }
+        .user-item button {
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-family: var(--font);
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .user-item .btn-approve {
+            background: var(--success);
+            color: #fff;
+        }
+        .user-item .btn-reject {
+            background: var(--danger);
+            color: #fff;
+            margin-left: 3px;
+        }
+        .user-item button:active {
+            transform: scale(0.92);
+        }
+
+        /* ── BOTTOM NAV ───────────────── */
+        .bottom-nav {
+            position: fixed;
+            bottom: 8px;
+            bottom: calc(8px + var(--safe-bottom));
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 26px);
+            max-width: 480px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: var(--radius-full);
+            display: flex;
+            justify-content: space-around;
+            padding: 7px 9px;
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.13), 0 0 0 1px rgba(0, 0, 0, 0.05);
+            z-index: 1100;
+            transition: all 0.25s ease;
+            gap: 1px;
+        }
+        .bottom-nav.hide {
+            display: none;
+        }
+        .bottom-nav button {
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            padding: 7px 3px;
+            border-radius: var(--radius-full);
+            transition: var(--transition);
+            color: #7b8a9e;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            flex: 1;
+            min-width: 0;
+            font-family: var(--font);
+        }
+        .bottom-nav button .nav-icon {
+            font-size: 1.35rem;
+            transition: var(--transition);
+            line-height: 1;
+        }
+        .bottom-nav button .nav-label {
+            font-size: 0.58rem;
+            font-weight: 600;
+            letter-spacing: -0.1px;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .bottom-nav button:active {
+            transform: scale(0.88);
+            color: var(--primary);
+        }
+        .bottom-nav button:active .nav-icon {
+            transform: translateY(-3px);
+        }
+
+        /* ── FAB ──────────────────────── */
+        .fab {
+            position: fixed;
+            bottom: calc(var(--nav-height) + var(--safe-bottom) + 22px);
+            right: 15px;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.35rem;
+            box-shadow: 0 10px 24px rgba(79, 70, 229, 0.38);
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 1050;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font);
+        }
+        .fab:active {
+            transform: scale(0.88);
+        }
+        .fab.hide {
+            display: none;
+        }
+
+        /* ── MODALS ───────────────────── */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 16, 30, 0.55);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            z-index: 1200;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.show {
+            display: flex;
+        }
+        .modal {
+            background: #fff;
+            padding: 22px 19px;
+            border-radius: var(--radius-xl);
+            width: 90%;
+            max-width: 360px;
+            box-shadow: var(--shadow-xl);
+            animation: modalPop 0.3s ease;
+        }
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: scale(0.88) translateY(22px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .modal h3 {
+            font-size: 1.05rem;
+            font-weight: 900;
+            margin-bottom: 13px;
+            letter-spacing: -0.2px;
+        }
+        .modal input {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 9px;
+            border-radius: var(--radius);
+            border: 1.8px solid var(--border);
+            font-family: var(--font);
+            font-size: 0.84rem;
+            transition: var(--transition);
+        }
+        .modal input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: var(--shadow-glow);
+        }
+        .modal .btn-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 5px;
+        }
+        .modal .btn-row button {
+            flex: 1;
+            padding: 11px;
+            border-radius: var(--radius-full);
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: var(--font);
+            font-size: 0.83rem;
+            transition: var(--transition);
+        }
+        .modal .btn-row .btn-cancel {
+            background: #eef0f5;
+            color: var(--text-secondary);
+        }
+        .modal .btn-row .btn-confirm {
+            background: var(--primary);
+            color: #fff;
+        }
+        .modal .btn-row button:active {
+            transform: scale(0.94);
+        }
+
+        /* ── OFFLINE INDICATOR ────────── */
+        .offline-indicator {
+            position: fixed;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fef3c7;
+            color: #92400e;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            z-index: 2000;
+            display: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            align-items: center;
+            gap: 6px;
+        }
+        .offline-indicator.show {
+            display: flex;
+        }
+
+        /* ── LOADING & MESSAGES ───────── */
+        .loading-toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #1e1b4b;
+            color: #fff;
+            padding: 14px 26px;
+            border-radius: var(--radius-full);
+            z-index: 1300;
+            font-weight: 600;
+            font-size: 0.83rem;
+            display: none;
+            letter-spacing: -0.1px;
+            box-shadow: var(--shadow-xl);
+            align-items: center;
+            gap: 8px;
+        }
+        .loading-toast .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2.5px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .message-toast {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 20px;
+            border-radius: var(--radius-full);
+            z-index: 1250;
+            font-weight: 600;
+            font-size: 0.78rem;
+            display: none;
+            letter-spacing: -0.1px;
+            box-shadow: var(--shadow-lg);
+            white-space: nowrap;
+            max-width: 90%;
+            text-align: center;
+        }
+        .message-toast.error {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            display: block;
+        }
+        .message-toast.success {
+            background: #f0fdf4;
+            color: #16a34a;
+            border: 1px solid #bbf7d0;
+            display: block;
+        }
+
+        /* ── SKELETON ─────────────────── */
+        .skeleton-card {
+            height: 54px;
+            background: linear-gradient(90deg, #e6eaf2 25%, #f2f4f9 50%, #e6eaf2 75%);
+            background-size: 200% 100%;
+            border-radius: var(--radius);
+            margin-bottom: 9px;
+            animation: shimmer 1.3s ease-in-out infinite;
+        }
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        /* ── SCROLLBAR ────────────────── */
+        ::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+        }
+
+        /* ── RESPONSIVE ──────────────── */
+        @media (max-width: 380px) {
+            .app-container {
+                padding: 7px 7px calc(var(--nav-height) + var(--safe-bottom) + 16px);
+            }
+            .app-header h1 {
+                font-size: 1.3rem;
+            }
+            .bottom-nav button .nav-icon {
+                font-size: 1.2rem;
+            }
+            .bottom-nav button .nav-label {
+                font-size: 0.53rem;
+            }
+            .bottom-nav {
+                padding: 5px 5px;
+                width: calc(100% - 14px);
+            }
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <!-- OFFLINE INDICATOR -->
+    <div class="offline-indicator" id="offlineIndicator">📡 You are offline — showing cached data</div>
+
+    <div class="app-container">
+
+        <!-- ═══════════ SUPPORT BANNER ═══════ -->
+        <div class="support-banner" id="supportBanner" onclick="openUpiPayment()" title="Tap to support via UPI">
+            <span class="support-icon">💛</span>
+            <div class="support-info">
+                <div class="support-title">Support Our Work 🙏</div>
+                <div class="support-upi">UPI: testmaster@nyes</div>
+            </div>
+            <span class="support-arrow">→</span>
+        </div>
+
+        <!-- ═══════════ TELEGRAM ROW ═════════ -->
+        <div class="telegram-row">
+            <a href="https://t.me/MOCK_2026" target="_blank" rel="noopener" class="telegram-btn channel" onclick="vibrate()">
+                📢 Join Channel
+            </a>
+            <a href="https://t.me/Cuet007_bot" target="_blank" rel="noopener" class="telegram-btn" onclick="vibrate()">
+                📸 Send Screenshot
+            </a>
+        </div>
+
+        <!-- ═══════════ HEADER ═══════════════ -->
+        <div class="app-header">
+            <span class="logo-icon">📱</span>
+            <h1>TestMaster Pro</h1>
+            <p class="subtitle">smart · adaptive · mobile</p>
+        </div>
+
+        <!-- ═══════════ NOTICE CARD ══════════ -->
+        <div class="notice-card" id="noticeCard">
+            <div class="notice-header">
+                <span class="icon">📢</span>
+                <h2>Announcements</h2>
+            </div>
+            <div class="notices-list" id="noticesList">
+                <div class="notice-item">📡 Connecting to server…</div>
+            </div>
+        </div>
+
+        <!-- ═══════════ LOGIN SECTION ═════════ -->
+        <div id="loginSection">
+            <div class="login-card">
+                <div class="tab-bar">
+                    <button class="tab-btn active" id="tabNormalBtn" onclick="switchTabManual('normal')">👤 Free</button>
+                    <button class="tab-btn" id="tabPaidBtn" onclick="switchTabManual('paid')">💎 Premium</button>
+                    <button class="tab-btn" id="tabAdminBtn" onclick="switchTabManual('admin')">🛡️ Admin</button>
+                </div>
+                <div class="login-form active" id="normalForm">
+                    <div class="input-group">
+                        <label>Username</label>
+                        <input type="text" id="normalUsername" placeholder="Enter username" oninput="allowOnlyAlphabets(this)">
+                    </div>
+                    <button class="btn-primary" onclick="loginNormal()">Continue as Free User</button>
+                </div>
+                <div class="login-form" id="paidForm">
+                    <div class="input-group">
+                        <label>Username <small>(only letters)</small></label>
+                        <input type="text" id="paidUsername" placeholder="Your username" oninput="allowOnlyAlphabets(this)">
+                    </div>
+                    <div class="input-group">
+                        <label>Password <small>(only letters)</small></label>
+                        <input type="password" id="paidPassword" placeholder="Your password" oninput="allowOnlyAlphabets(this)">
+                    </div>
+                    <button class="btn-primary" onclick="loginPaid()">Premium Login</button>
+                    <button class="btn-outline" onclick="showRegister()">✨ Register New Account</button>
+                </div>
+                <div class="login-form" id="adminForm">
+                    <div class="input-group">
+                        <label>Admin ID</label>
+                        <input type="text" id="adminUsername" placeholder="Admin ID">
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="adminPassword" placeholder="Admin Password">
+                    </div>
+                    <button class="btn-primary" onclick="loginAdmin()">Admin Login</button>
+                </div>
+                <a href="https://t.me/Cuet007_bot" target="_blank" rel="noopener" class="contact-btn" onclick="vibrate()">
+                    📨 Contact Support on Telegram
+                </a>
+            </div>
+        </div>
+
+        <!-- ═══════════ DASHBOARD ═════════════ -->
+        <div class="dashboard" id="dashboard">
+            <div class="user-bar">
+                <div class="user-info">
+                    <div class="user-avatar">👋</div>
+                    <div class="user-details">
+                        <div class="uname" id="userName">User</div>
+                        <div class="urole" id="userRole">role</div>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+            <div id="screenExamList" class="app-screen active-screen">
+                <div class="nav-header">
+                    <div class="screen-title">📚 All Exams</div>
+                </div>
+                <div id="examListContainer"></div>
+            </div>
+            <div id="screenSubjectList" class="app-screen">
+                <div class="nav-header">
+                    <button class="back-btn" onclick="goBackToExams()">←</button>
+                    <div class="screen-title" id="subjectScreenTitle">Subjects</div>
+                </div>
+                <div id="subjectListContainer"></div>
+            </div>
+            <div id="screenChapterList" class="app-screen">
+                <div class="nav-header">
+                    <button class="back-btn" onclick="goBackToSubjects()">←</button>
+                    <div class="screen-title" id="chapterScreenTitle">Chapters</div>
+                </div>
+                <div id="chapterListContainer"></div>
+            </div>
+            <div id="screenTestList" class="app-screen">
+                <div class="nav-header">
+                    <button class="back-btn" onclick="goBackToChapters()">←</button>
+                    <div class="screen-title" id="testScreenTitle">Mock Tests</div>
+                </div>
+                <div id="testListContainer"></div>
+            </div>
+            <div class="admin-panel" id="adminPanel">
+                <h3>🛠️ Admin Hub</h3>
+                <div class="admin-section">
+                    <h4>➕ Add Mock Test</h4>
+                    <input type="text" id="examName" placeholder="Exam Name">
+                    <input type="text" id="subjectName" placeholder="Subject Name">
+                    <input type="text" id="chapterName" placeholder="Chapter Name">
+                    <input type="text" id="mockTestName" placeholder="Mock Test Name">
+                    <input type="url" id="mockLink" placeholder="Test Link (https://...)">
+                    <select id="accessType">
+                        <option value="free">Free</option>
+                        <option value="paid">Paid</option>
+                    </select>
+                    <button onclick="addMockTest()">Publish Test</button>
+                </div>
+                <div class="admin-section">
+                    <h4>🗑️ Delete Mock Test</h4>
+                    <input type="text" id="deleteMockId" placeholder="Enter Mock Test ID">
+                    <button class="danger" onclick="deleteMockTest()">Delete</button>
+                </div>
+                <div class="admin-section">
+                    <h4>👥 Manage Users</h4>
+                    <div id="usersList"><p style="font-size:0.8rem;color:var(--text-muted);">Loading users…</p></div>
+                </div>
+                <div class="admin-section">
+                    <h4>📢 Add Notice</h4>
+                    <input type="text" id="noticeTitle" placeholder="Notice Title">
+                    <textarea id="noticeMessage" placeholder="Notice Message"></textarea>
+                    <button onclick="addNotice()">Post Notice</button>
+                </div>
+                <div class="admin-section">
+                    <h4>🗑️ Delete Notice</h4>
+                    <input type="text" id="deleteNoticeId" placeholder="Enter Notice ID">
+                    <button class="danger" onclick="deleteNotice()">Remove</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ BOTTOM NAV ══════════ -->
+    <nav class="bottom-nav hide" id="bottomNav">
+        <button onclick="bottomNavHome()"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></button>
+        <button onclick="bottomNavSubjects()"><span class="nav-icon">📚</span><span class="nav-label">Exams</span></button>
+        <button onclick="bottomNavChapters()"><span class="nav-icon">📖</span><span class="nav-label">Chapters</span></button>
+        <button onclick="bottomNavTests()"><span class="nav-icon">📝</span><span class="nav-label">Tests</span></button>
+    </nav>
+
+    <!-- ═══════════ FAB ═════════════════ -->
+    <button class="fab hide" id="fabAdmin" onclick="scrollToAdmin()" title="Admin Panel">⚡</button>
+
+    <!-- ═══════════ REGISTER MODAL ══════ -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal">
+            <h3>✨ Register Premium</h3>
+            <input type="text" id="regUsername" placeholder="Username (letters only)" oninput="allowOnlyAlphabets(this)">
+            <input type="password" id="regPassword" placeholder="Password (letters only)" oninput="allowOnlyAlphabets(this)">
+            <input type="text" id="regPaymentRef" placeholder="Payment Reference">
+            <div class="btn-row">
+                <button class="btn-cancel" onclick="closeRegister()">Cancel</button>
+                <button class="btn-confirm" onclick="registerUser()">Register</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ LOADING TOAST ═══════ -->
+    <div class="loading-toast" id="loading"><span class="spinner"></span> Processing…</div>
+
+    <!-- ═══════════ MESSAGE TOAST ═══════ -->
+    <div class="message-toast" id="messageBox"></div>
+
+    <script>
+        (function() {
+            // ────── CONFIGURATION ──────────────────────────
+            const SCRIPT_URL =
+                'https://script.google.com/macros/s/AKfycbyfYMT6gdGuKiHOnxMfKHBddExVDV5nRSjvuSYQPVRzMNgNiuaUA2LpSPN2e93BOOnp/exec';
+            const STORAGE_KEY_USER = 'testmaster_user';
+            const STORAGE_KEY_MOCKS = 'testmaster_mocks';
+            const STORAGE_KEY_NOTICES = 'testmaster_notices';
+            const STORAGE_KEY_NAV = 'testmaster_navigation';
+            const STORAGE_KEY_SCREEN = 'testmaster_screen';
+
+            let currentUser = null;
+            let globalMocks = [];
+            let navigationState = { exam: null, subject: null, chapter: null };
+            let currentScreen = 'examList'; // 'examList' | 'subjectList' | 'chapterList' | 'testList'
+            let isOnline = navigator.onLine;
+
+            // ────── PROTECTION (basic deterrents) ──────────
+            document.addEventListener('keydown', function(e) {
+                if (
+                    e.key === 'F12' ||
+                    (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
+                    (e.ctrlKey && e.key === 'U') ||
+                    (e.ctrlKey && e.key === 's')
+                ) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+            document.addEventListener('contextmenu', function(e) { e.preventDefault();
+                return false; });
+            (function() {
+                var _c = console;
+                _c.clear();
+                _c.log('%c⚠️ Console access restricted',
+                    'color:#ef4444;font-size:20px;font-weight:bold;');
+                _c.log('%cThis is a protected application.', 'color:#5b6275;font-size:13px;');
+                setInterval(function() { _c.clear(); }, 2000);
+            })();
+
+            // ────── ONLINE/OFFLINE DETECTION ──────────────
+            function updateOnlineStatus() {
+                isOnline = navigator.onLine;
+                const indicator = document.getElementById('offlineIndicator');
+                if (!isOnline) {
+                    indicator.classList.add('show');
+                } else {
+                    indicator.classList.remove('show');
+                    // When coming back online, silently refresh data
+                    silentRefreshData();
+                }
+            }
+            window.addEventListener('online', updateOnlineStatus);
+            window.addEventListener('offline', updateOnlineStatus);
+            updateOnlineStatus();
+
+            // ────── LOCAL STORAGE HELPERS ─────────────────
+            function saveToStorage(key, data) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(data));
+                } catch (e) {
+                    console.warn('Storage full, could not save', key);
+                }
+            }
+
+            function loadFromStorage(key) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : null;
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function saveUserToStorage(user) {
+                saveToStorage(STORAGE_KEY_USER, user);
+            }
+
+            function loadUserFromStorage() {
+                return loadFromStorage(STORAGE_KEY_USER);
+            }
+
+            function clearUserStorage() {
+                localStorage.removeItem(STORAGE_KEY_USER);
+            }
+
+            function saveMocksToStorage(mocks) {
+                saveToStorage(STORAGE_KEY_MOCKS, mocks);
+            }
+
+            function loadMocksFromStorage() {
+                return loadFromStorage(STORAGE_KEY_MOCKS) || [];
+            }
+
+            function saveNoticesToStorage(notices) {
+                saveToStorage(STORAGE_KEY_NOTICES, notices);
+            }
+
+            function loadNoticesFromStorage() {
+                return loadFromStorage(STORAGE_KEY_NOTICES) || [];
+            }
+
+            function saveNavigationState() {
+                saveToStorage(STORAGE_KEY_NAV, navigationState);
+                saveToStorage(STORAGE_KEY_SCREEN, currentScreen);
+            }
+
+            function loadNavigationState() {
+                const nav = loadFromStorage(STORAGE_KEY_NAV);
+                const screen = loadFromStorage(STORAGE_KEY_SCREEN);
+                if (nav) navigationState = nav;
+                if (screen) currentScreen = screen || 'examList';
+            }
+
+            // ────── UTILITY FUNCTIONS ──────────────────────
+            function allowOnlyAlphabets(input) {
+                input.value = input.value.replace(/[^A-Za-z]/g, '');
+            }
+
+            function isAlphabetsOnly(str) { return /^[A-Za-z]+$/.test(str); }
+
+            function vibrate(ms = 15) { if (navigator.vibrate) navigator.vibrate(ms); }
+
+            function showSkeleton(containerId, show) {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+                if (show) {
+                    container.innerHTML =
+                        '<div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>';
+                } else if (container.innerHTML.includes('skeleton-card')) {
+                    container.innerHTML = '';
+                }
+            }
+
+            async function callBackend(action, data = {}, silent = false) {
+                if (!silent) showLoading(true);
+                // If offline, return cached data or error
+                if (!isOnline) {
+                    if (!silent) showLoading(false);
+                    if (action === 'getData') {
+                        const cachedMocks = loadMocksFromStorage();
+                        const cachedNotices = loadNoticesFromStorage();
+                        return { success: true, mocks: cachedMocks, notices: cachedNotices, offline: true };
+                    }
+                    if (action === 'getNotices') {
+                        const cachedNotices = loadNoticesFromStorage();
+                        return { success: true, notices: cachedNotices, offline: true };
+                    }
+                    return { success: false, error: 'You are offline', offline: true };
+                }
+                try {
+                    const params = new URLSearchParams();
+                    params.append('action', action);
+                    for (let k in data) params.append(k, data[k]);
+                    const resp = await fetch(SCRIPT_URL, { method: 'POST', body: params });
+                    const json = await resp.json();
+                    if (!silent) showLoading(false);
+                    return json;
+                } catch (e) {
+                    if (!silent) showLoading(false);
+                    // Fallback to cache on network error
+                    if (action === 'getData') {
+                        const cachedMocks = loadMocksFromStorage();
+                        const cachedNotices = loadNoticesFromStorage();
+                        return { success: true, mocks: cachedMocks, notices: cachedNotices, offline: true };
+                    }
+                    if (action === 'getNotices') {
+                        const cachedNotices = loadNoticesFromStorage();
+                        return { success: true, notices: cachedNotices, offline: true };
+                    }
+                    return { success: false, error: e.message, offline: true };
+                }
+            }
+
+            function showMessage(text, type) {
+                const msg = document.getElementById('messageBox');
+                msg.className = 'message-toast ' + type;
+                msg.textContent = text;
+                clearTimeout(msg._timeout);
+                msg._timeout = setTimeout(() => { msg.className = 'message-toast';
+                    msg.textContent = ''; }, 4000);
+            }
+
+            function showLoading(show) {
+                document.getElementById('loading').style.display = show ? 'flex' : 'none';
+            }
+
+            function escapeHtml(str) {
+                if (!str) return '';
+                return String(str).replace(/[&<>]/g, function(m) { if (m === '&') return '&amp;'; if (m === '<')
+                        return '&lt;'; if (m === '>') return '&gt;'; return m; });
+            }
+
+            // ────── UPI PAYMENT (FIXED: UNIVERSAL INTENT) ──
+            function openUpiPayment() {
+                vibrate(20);
+                const upiId = 'testmaster@nyes';
+                const payeeName = 'TestMaster';
+                const transactionNote = 'Support+Our+Work';
+                const upiUri = `upi://pay?pa=${upiId}&pn=${payeeName}&tn=${transactionNote}&am=0&cu=INR`;
+                const intentUri = `intent://pay?pa=${upiId}&pn=${payeeName}&tn=${transactionNote}&am=0&cu=INR#Intent;scheme=upi;end`;
+
+                const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+                const isAndroid = /Android/i.test(navigator.userAgent);
+                const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+                let opened = false;
+                const tryOpen = (url) => {
+                    if (opened) return;
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.style.display = 'none';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    opened = true;
+                };
+
+                if (isMobile) {
+                    if (isAndroid) {
+                        tryOpen(intentUri);
+                        setTimeout(() => { if (!opened) tryOpen(upiUri); }, 600);
+                    } else if (isIOS) {
+                        tryOpen(upiUri);
+                    } else {
+                        tryOpen(upiUri);
+                    }
+                } else {
+                    tryOpen(upiUri);
+                }
+
+                setTimeout(() => {
+                    if (!opened) {
+                        showMessage('📋 Copy UPI ID: ' + upiId + ' — Open any UPI app and pay', 'success');
+                    }
+                }, 2200);
+            }
+
+            // ────── TAB SWITCHING ──────────────────────────
+            function switchTabManual(tab) {
+                document.querySelectorAll('.tab-btn').forEach(function(btn) { btn.classList.remove(
+                    'active'); });
+                var tabNormalBtn = document.getElementById('tabNormalBtn');
+                var tabPaidBtn = document.getElementById('tabPaidBtn');
+                var tabAdminBtn = document.getElementById('tabAdminBtn');
+                if (tabNormalBtn) tabNormalBtn.classList.toggle('active', tab === 'normal');
+                if (tabPaidBtn) tabPaidBtn.classList.toggle('active', tab === 'paid');
+                if (tabAdminBtn) tabAdminBtn.classList.toggle('active', tab === 'admin');
+                var normalForm = document.getElementById('normalForm');
+                var paidForm = document.getElementById('paidForm');
+                var adminForm = document.getElementById('adminForm');
+                if (normalForm) normalForm.classList.toggle('active', tab === 'normal');
+                if (paidForm) paidForm.classList.toggle('active', tab === 'paid');
+                if (adminForm) adminForm.classList.toggle('active', tab === 'admin');
+                document.getElementById('messageBox').className = 'message-toast';
+            }
+
+            // ────── LOGIN FUNCTIONS ────────────────────────
+            async function loginNormal() {
+                vibrate();
+                var username = document.getElementById('normalUsername').value.trim();
+                if (!username) { showMessage('Enter username', 'error'); return; }
+                var res = await callBackend('loginNormal', { username: username });
+                if (res.success) {
+                    currentUser = { username: username, role: 'normal' };
+                    saveUserToStorage(currentUser);
+                    afterLogin();
+                } else showMessage('Login failed', 'error');
+            }
+
+            async function loginPaid() {
+                vibrate();
+                var username = document.getElementById('paidUsername').value.trim();
+                var password = document.getElementById('paidPassword').value;
+                if (!username || !password) { showMessage('All fields required', 'error'); return; }
+                if (!isAlphabetsOnly(username) || !isAlphabetsOnly(password)) { showMessage(
+                        'Only alphabets allowed', 'error'); return; }
+                var res = await callBackend('loginPaid', { username: username, password: password });
+                if (res.success && res.status === 'approved') {
+                    currentUser = { username: username, role: 'paid', status: 'approved' };
+                    saveUserToStorage(currentUser);
+                    afterLogin();
+                } else if (res.status === 'pending') showMessage('⏳ Pending approval', 'error');
+                else showMessage('Invalid / not approved', 'error');
+            }
+
+            function loginAdmin() {
+                vibrate();
+                var uid = document.getElementById('adminUsername').value;
+                var pwd = document.getElementById('adminPassword').value;
+                if (uid === '101' && pwd === '1001') {
+                    currentUser = { username: uid, role: 'admin' };
+                    saveUserToStorage(currentUser);
+                    afterLogin();
+                    document.getElementById('adminPanel').classList.add('show');
+                    showMessage('Admin access granted', 'success');
+                } else showMessage('Wrong admin credentials', 'error');
+            }
+
+            async function registerUser() {
+                var username = document.getElementById('regUsername').value.trim();
+                var password = document.getElementById('regPassword').value;
+                var paymentRef = document.getElementById('regPaymentRef').value.trim();
+                if (!username || !password || !paymentRef) { showMessage('All fields required', 'error'); return; }
+                if (!isAlphabetsOnly(username) || !isAlphabetsOnly(password)) { showMessage(
+                        'Only alphabets allowed', 'error'); return; }
+                var res = await callBackend('registerUser', { username: username, password: password,
+                    paymentRef: paymentRef });
+                if (res.success) {
+                    showMessage('✅ Registered! Wait for approval.', 'success');
+                    closeRegister();
+                    document.getElementById('paidUsername').value = username;
+                    document.getElementById('paidPassword').value = '';
+                    var paidTabBtn = document.getElementById('tabPaidBtn');
+                    if (paidTabBtn) paidTabBtn.click();
+                } else showMessage('Registration failed', 'error');
+            }
+
+            // ────── SILENT BACKGROUND REFRESH ──────────────
+            async function silentRefreshData() {
+                if (!currentUser || !isOnline) return;
+                try {
+                    const res = await callBackend('getData', { role: currentUser.role }, true);
+                    if (res.success && !res.offline) {
+                        if (res.mocks) {
+                            globalMocks = res.mocks;
+                            saveMocksToStorage(res.mocks);
+                            // Rebuild current screen without changing page
+                            rebuildCurrentScreen();
+                        }
+                        if (res.notices) {
+                            displayNotices(res.notices);
+                            saveNoticesToStorage(res.notices);
+                        }
+                        if (currentUser.role === 'admin' && res.users) {
+                            displayUsers(res.users);
+                        }
+                    }
+                } catch (e) {
+                    // Silent fail - no user notification needed
+                }
+            }
+
+            function rebuildCurrentScreen() {
+                // Rebuild only the current visible screen without changing the active screen
+                switch (currentScreen) {
+                    case 'examList':
+                        buildExamScreenContent();
+                        break;
+                    case 'subjectList':
+                        if (navigationState.exam) buildSubjectScreenContent(navigationState.exam);
+                        break;
+                    case 'chapterList':
+                        if (navigationState.exam && navigationState.subject) buildChapterScreenContent(navigationState.subject);
+                        break;
+                    case 'testList':
+                        if (navigationState.exam && navigationState.subject && navigationState.chapter) buildTestScreenContent(navigationState.chapter);
+                        break;
+                    default:
+                        buildExamScreenContent();
+                }
+            }
+
+            // ────── DATA LOADING ───────────────────────────
+            async function loadData() {
+                if (!currentUser) return;
+                // First try to load from cache for instant display
+                const cachedMocks = loadMocksFromStorage();
+                const cachedNotices = loadNoticesFromStorage();
+                if (cachedMocks.length > 0) {
+                    globalMocks = cachedMocks;
+                    rebuildCurrentScreen();
+                }
+                if (cachedNotices.length > 0) {
+                    displayNotices(cachedNotices);
+                }
+                // Then fetch fresh data
+                if (currentScreen === 'examList') showSkeleton('examListContainer', cachedMocks.length === 0);
+                var res = await callBackend('getData', { role: currentUser.role });
+                if (res.success) {
+                    if (res.notices) {
+                        displayNotices(res.notices);
+                        saveNoticesToStorage(res.notices);
+                    }
+                    if (res.mocks) {
+                        globalMocks = res.mocks;
+                        saveMocksToStorage(res.mocks);
+                        rebuildCurrentScreen();
+                    }
+                    if (currentUser.role === 'admin' && res.users) displayUsers(res.users);
+                    if (!res.offline && res.mocks && res.mocks.length > cachedMocks.length) {
+                        // Data updated silently
+                    }
+                } else if (cachedMocks.length === 0) {
+                    showMessage('Data error', 'error');
+                }
+                showSkeleton('examListContainer', false);
+                showSkeleton('subjectListContainer', false);
+                showSkeleton('chapterListContainer', false);
+                showSkeleton('testListContainer', false);
+            }
+
+            function displayNotices(notices) {
+                var cont = document.getElementById('noticesList');
+                if (!notices || !notices.length) { cont.innerHTML =
+                        '<div class="notice-item">✨ No notices yet</div>'; return; }
+                cont.innerHTML = notices.map(function(n) {
+                    return '<div class="notice-item"><div class="notice-title">📌 ' + escapeHtml(n.title) +
+                        '</div><div class="notice-message">' + escapeHtml(n.message) +
+                        '</div><div class="notice-date">' + (n.date || new Date().toLocaleString()) +
+                        '</div></div>';
+                }).join('');
+            }
+
+            function getFilteredMocks() {
+                if (currentUser && currentUser.role === 'normal') return globalMocks.filter(function(m) { return m
+                        .access_type === 'free'; });
+                return globalMocks;
+            }
+
+            // ────── ENHANCED NAVIGATION & SCREEN BUILDING ──
+            function buildExamScreen() {
+                currentScreen = 'examList';
+                saveNavigationState();
+                buildExamScreenContent();
+                showScreen('examList');
+            }
+
+            function buildExamScreenContent() {
+                var examsSet = new Set();
+                getFilteredMocks().forEach(function(m) { if (m.exam_name) examsSet.add(m.exam_name); });
+                var exams = Array.from(examsSet).sort();
+                var container = document.getElementById('examListContainer');
+                if (!exams.length) {
+                    container.innerHTML = '<div class="list-card"><div class="list-item">📭 No exams available</div></div>';
+                    return;
+                }
+                container.innerHTML = exams.map(function(exam, index) {
+                    const icons = ['📘', '📗', '📕', '📙', '📓'];
+                    const icon = icons[index % icons.length];
+                    return `<div class="enhanced-card" onclick="selectExam('${escapeHtml(exam)}')">
+                        <span class="enhanced-icon">${icon}</span>
+                        <div class="enhanced-info">
+                            <div class="title">${escapeHtml(exam)}</div>
+                            <div class="sub">👉 Tap to explore subjects &nbsp;|&nbsp; Click here to enter</div>
+                        </div>
+                        <span class="enhanced-arrow">→</span>
+                    </div>`;
+                }).join('');
+            }
+
+            function selectExam(examName) {
+                vibrate();
+                navigationState = { exam: examName, subject: null, chapter: null };
+                currentScreen = 'subjectList';
+                saveNavigationState();
+                buildSubjectScreenContent(examName);
+                document.getElementById('subjectScreenTitle').textContent = escapeHtml(examName) + ' › Subjects';
+                showScreen('subjectList');
+            }
+
+            function buildSubjectScreenContent(examName) {
+                var subjectsSet = new Set();
+                getFilteredMocks().forEach(function(m) { if (m.exam_name === examName && m.subject_name)
+                        subjectsSet.add(m.subject_name); });
+                var subjects = Array.from(subjectsSet).sort();
+                var container = document.getElementById('subjectListContainer');
+                if (!subjects.length) {
+                    container.innerHTML = '<div class="list-card"><div class="list-item">📭 No subjects available</div></div>';
+                } else {
+                    container.innerHTML = subjects.map(function(sub, idx) {
+                        const icons = ['📚', '📖', '📔', '📒', '📑'];
+                        const icon = icons[idx % icons.length];
+                        return `<div class="enhanced-card" onclick="selectSubject('${escapeHtml(sub)}')">
+                            <span class="enhanced-icon">${icon}</span>
+                            <div class="enhanced-info">
+                                <div class="title">${escapeHtml(sub)}</div>
+                                <div class="sub">📂 Subject · Tap to view chapters</div>
+                            </div>
+                            <span class="enhanced-arrow">→</span>
+                        </div>`;
+                    }).join('');
+                }
+            }
+
+            function selectSubject(subjectName) {
+                vibrate();
+                navigationState.subject = subjectName;
+                navigationState.chapter = null;
+                currentScreen = 'chapterList';
+                saveNavigationState();
+                buildChapterScreenContent(subjectName);
+                document.getElementById('chapterScreenTitle').textContent = escapeHtml(navigationState.exam) +
+                    ' › ' + escapeHtml(subjectName) + ' › Chapters';
+                showScreen('chapterList');
+            }
+
+            function buildChapterScreenContent(subjectName) {
+                var chaptersSet = new Set();
+                getFilteredMocks().forEach(function(m) {
+                    if (m.exam_name === navigationState.exam && m.subject_name === subjectName && m
+                        .chapter_name) chaptersSet.add(m.chapter_name);
+                });
+                var chapters = Array.from(chaptersSet).sort();
+                var container = document.getElementById('chapterListContainer');
+                if (!chapters.length) {
+                    container.innerHTML = '<div class="list-card"><div class="list-item">📭 No chapters</div></div>';
+                } else {
+                    container.innerHTML = chapters.map(function(chap) {
+                        return `<div class="enhanced-card" onclick="selectChapter('${escapeHtml(chap)}')">
+                            <span class="enhanced-icon">📄</span>
+                            <div class="enhanced-info">
+                                <div class="title">${escapeHtml(chap)}</div>
+                                <div class="sub">📝 Chapter · See mock tests</div>
+                            </div>
+                            <span class="enhanced-arrow">→</span>
+                        </div>`;
+                    }).join('');
+                }
+            }
+
+            function selectChapter(chapterName) {
+                vibrate();
+                navigationState.chapter = chapterName;
+                currentScreen = 'testList';
+                saveNavigationState();
+                buildTestScreenContent(chapterName);
+                document.getElementById('testScreenTitle').textContent = escapeHtml(navigationState.exam) +
+                    ' › ' + escapeHtml(navigationState.subject) + ' › ' + escapeHtml(chapterName);
+                showScreen('testList');
+            }
+
+            function buildTestScreenContent(chapterName) {
+                var tests = getFilteredMocks().filter(function(m) {
+                    return m.exam_name === navigationState.exam &&
+                        m.subject_name === navigationState.subject &&
+                        m.chapter_name === chapterName;
+                });
+                var container = document.getElementById('testListContainer');
+                if (!tests.length) {
+                    container.innerHTML = '<div class="list-card"><div class="list-item">📭 No tests available</div></div>';
+                } else {
+                    container.innerHTML = tests.map(function(t) {
+                        var badge = t.access_type === 'paid' ?
+                            '<span class="badge-paid">🔒 Paid</span>' :
+                            '<span class="badge-free">Free</span>';
+                        return '<div class="mock-item-card"><span><strong>' + escapeHtml(t
+                                .mock_test_name) + '</strong> ' + badge +
+                            '</span><a href="' + t.mock_link +
+                            '" target="_blank" rel="noopener" class="mock-link" onclick="vibrate()">Take Test →</a></div>';
+                    }).join('');
+                }
+            }
+
+            function goBackToExams() {
+                vibrate();
+                navigationState = { exam: null, subject: null, chapter: null };
+                currentScreen = 'examList';
+                saveNavigationState();
+                buildExamScreenContent();
+                showScreen('examList');
+            }
+
+            function goBackToSubjects() {
+                vibrate();
+                if (navigationState.exam) {
+                    navigationState.subject = null;
+                    navigationState.chapter = null;
+                    currentScreen = 'subjectList';
+                    saveNavigationState();
+                    buildSubjectScreenContent(navigationState.exam);
+                    document.getElementById('subjectScreenTitle').textContent = escapeHtml(navigationState.exam) + ' › Subjects';
+                    showScreen('subjectList');
+                } else {
+                    goBackToExams();
+                }
+            }
+
+            function goBackToChapters() {
+                vibrate();
+                if (navigationState.subject && navigationState.exam) {
+                    navigationState.chapter = null;
+                    currentScreen = 'chapterList';
+                    saveNavigationState();
+                    buildChapterScreenContent(navigationState.subject);
+                    document.getElementById('chapterScreenTitle').textContent = escapeHtml(navigationState.exam) +
+                        ' › ' + escapeHtml(navigationState.subject) + ' › Chapters';
+                    showScreen('chapterList');
+                } else if (navigationState.exam) {
+                    goBackToSubjects();
+                } else {
+                    goBackToExams();
+                }
+            }
+
+            function showScreen(screenId) {
+                document.querySelectorAll('.app-screen').forEach(function(s) { s.classList.remove(
+                    'active-screen'); });
+                var map = { examList: 'screenExamList', subjectList: 'screenSubjectList', chapterList: 'screenChapterList',
+                    testList: 'screenTestList' };
+                var target = document.getElementById(map[screenId]);
+                if (target) target.classList.add('active-screen');
+            }
+
+            // ────── ADMIN FUNCTIONS ────────────────────────
+            function displayUsers(users) {
+                var container = document.getElementById('usersList');
+                if (!users || !users.length) { container.innerHTML =
+                        '<p style="font-size:0.8rem;">No users</p>'; return; }
+                container.innerHTML = users.map(function(u) {
+                    var statusHtml = u.status === 'approved' ? '✅ Approved' : '⏳ Pending';
+                    var actionsHtml = u.status === 'pending' ?
+                        '<div><button class="btn-approve" onclick="approveUser(\'' + u.id +
+                        '\')">Approve</button><button class="btn-reject" onclick="rejectUser(\'' + u.id +
+                        '\')">Reject</button></div>' : '';
+                    return '<div class="user-item"><div><strong>' + escapeHtml(u.username) + '</strong> ' +
+                        statusHtml + '<br><small>' + u.role + ' | Ref: ' + (u.payment_ref || 'N/A') +
+                        '</small></div>' + actionsHtml + '</div>';
+                }).join('');
+            }
+
+            async function approveUser(userId) {
+                var r = await callBackend('approveUser', { userId: userId });
+                if (r.success) { showMessage('Approved', 'success');
+                    loadData(); } else showMessage('Error', 'error');
+            }
+            async function rejectUser(userId) {
+                if (!confirm('Reject this user?')) return;
+                var r = await callBackend('rejectUser', { userId: userId });
+                if (r.success) { showMessage('Rejected', 'success');
+                    loadData(); }
+            }
+            async function addMockTest() {
+                var exam = document.getElementById('examName').value;
+                var sub = document.getElementById('subjectName').value;
+                var chap = document.getElementById('chapterName').value;
+                var name = document.getElementById('mockTestName').value;
+                var link = document.getElementById('mockLink').value;
+                var type = document.getElementById('accessType').value;
+                if (!exam || !sub || !chap || !name || !link) { showMessage('Fill all fields', 'error'); return; }
+                var r = await callBackend('addMock', { exam_name: exam, subject_name: sub, chapter_name: chap,
+                    mock_test_name: name, mock_link: link, access_type: type });
+                if (r.success) { showMessage('Test added', 'success');
+                    loadData();
+                    clearMockForm(); } else showMessage('Failed', 'error');
+            }
+            async function deleteMockTest() {
+                var id = document.getElementById('deleteMockId').value;
+                if (!id) { showMessage('Enter ID', 'error'); return; }
+                var r = await callBackend('deleteMock', { id: id });
+                if (r.success) { showMessage('Deleted', 'success');
+                    loadData();
+                    document.getElementById('deleteMockId').value = ''; } else showMessage('Error', 'error');
+            }
+            async function addNotice() {
+                var title = document.getElementById('noticeTitle').value;
+                var msg = document.getElementById('noticeMessage').value;
+                if (!title || !msg) { showMessage('Title & message required', 'error'); return; }
+                var r = await callBackend('addNotice', { title: title, message: msg });
+                if (r.success) { showMessage('Notice added', 'success');
+                    loadData();
+                    document.getElementById('noticeTitle').value = '';
+                    document.getElementById('noticeMessage').value = ''; } else showMessage('Failed', 'error');
+            }
+            async function deleteNotice() {
+                var id = document.getElementById('deleteNoticeId').value;
+                if (!id) { showMessage('Enter Notice ID', 'error'); return; }
+                var r = await callBackend('deleteNotice', { id: id });
+                if (r.success) { showMessage('Notice deleted', 'success');
+                    loadData();
+                    document.getElementById('deleteNoticeId').value = ''; } else showMessage('Error', 'error');
+            }
+
+            function clearMockForm() { ['examName', 'subjectName', 'chapterName', 'mockTestName', 'mockLink'].forEach(
+                    function(
+                        id) { document.getElementById(id).value = ''; });
+                document.getElementById('accessType').value = 'free'; }
+
+            // ────── SESSION MANAGEMENT ─────────────────────
+            function afterLogin() {
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('dashboard').classList.add('active');
+                document.getElementById('userName').textContent = '👋 ' + currentUser.username;
+                document.getElementById('userRole').textContent = currentUser.role.toUpperCase();
+                if (currentUser.role !== 'admin') document.getElementById('adminPanel').classList.remove('show');
+                document.getElementById('bottomNav').classList.remove('hide');
+                document.getElementById('fabAdmin').classList.toggle('hide', currentUser.role !== 'admin');
+                // Restore previous navigation state if available
+                loadNavigationState();
+                loadData().then(() => {
+                    // After loading data, restore the screen to where user was
+                    restoreScreen();
+                });
+            }
+
+            function restoreScreen() {
+                // Restore the screen based on currentScreen and navigationState
+                switch (currentScreen) {
+                    case 'examList':
+                        buildExamScreenContent();
+                        showScreen('examList');
+                        break;
+                    case 'subjectList':
+                        if (navigationState.exam) {
+                            buildSubjectScreenContent(navigationState.exam);
+                            document.getElementById('subjectScreenTitle').textContent = escapeHtml(navigationState.exam) + ' › Subjects';
+                            showScreen('subjectList');
+                        } else {
+                            buildExamScreenContent();
+                            showScreen('examList');
+                            currentScreen = 'examList';
+                        }
+                        break;
+                    case 'chapterList':
+                        if (navigationState.exam && navigationState.subject) {
+                            buildChapterScreenContent(navigationState.subject);
+                            document.getElementById('chapterScreenTitle').textContent = escapeHtml(navigationState.exam) +
+                                ' › ' + escapeHtml(navigationState.subject) + ' › Chapters';
+                            showScreen('chapterList');
+                        } else if (navigationState.exam) {
+                            buildSubjectScreenContent(navigationState.exam);
+                            document.getElementById('subjectScreenTitle').textContent = escapeHtml(navigationState.exam) + ' › Subjects';
+                            showScreen('subjectList');
+                            currentScreen = 'subjectList';
+                        } else {
+                            buildExamScreenContent();
+                            showScreen('examList');
+                            currentScreen = 'examList';
+                        }
+                        break;
+                    case 'testList':
+                        if (navigationState.exam && navigationState.subject && navigationState.chapter) {
+                            buildTestScreenContent(navigationState.chapter);
+                            document.getElementById('testScreenTitle').textContent = escapeHtml(navigationState.exam) +
+                                ' › ' + escapeHtml(navigationState.subject) + ' › ' + escapeHtml(navigationState.chapter);
+                            showScreen('testList');
+                        } else if (navigationState.exam && navigationState.subject) {
+                            buildChapterScreenContent(navigationState.subject);
+                            document.getElementById('chapterScreenTitle').textContent = escapeHtml(navigationState.exam) +
+                                ' › ' + escapeHtml(navigationState.subject) + ' › Chapters';
+                            showScreen('chapterList');
+                            currentScreen = 'chapterList';
+                        } else if (navigationState.exam) {
+                            buildSubjectScreenContent(navigationState.exam);
+                            document.getElementById('subjectScreenTitle').textContent = escapeHtml(navigationState.exam) + ' › Subjects';
+                            showScreen('subjectList');
+                            currentScreen = 'subjectList';
+                        } else {
+                            buildExamScreenContent();
+                            showScreen('examList');
+                            currentScreen = 'examList';
+                        }
+                        break;
+                    default:
+                        buildExamScreenContent();
+                        showScreen('examList');
+                        currentScreen = 'examList';
+                }
+            }
+
+            function logout() {
+                vibrate();
+                currentUser = null;
+                clearUserStorage();
+                document.getElementById('loginSection').style.display = 'block';
+                document.getElementById('dashboard').classList.remove('active');
+                document.getElementById('adminPanel').classList.remove('show');
+                document.getElementById('bottomNav').classList.add('hide');
+                document.getElementById('fabAdmin').classList.add('hide');
+                document.getElementById('normalUsername').value = '';
+                document.getElementById('paidUsername').value = '';
+                document.getElementById('paidPassword').value = '';
+                navigationState = { exam: null, subject: null, chapter: null };
+                currentScreen = 'examList';
+                saveNavigationState();
+                showMessage('Logged out', 'success');
+            }
+
+            function showRegister() { document.getElementById('registerModal').classList.add('show');
+                vibrate(); }
+
+            function closeRegister() {
+                document.getElementById('registerModal').classList.remove('show');
+                document.getElementById('regUsername').value = '';
+                document.getElementById('regPassword').value = '';
+                document.getElementById('regPaymentRef').value = '';
+            }
+
+            // ────── BOTTOM NAV ─────────────────────────────
+            function bottomNavHome() { vibrate();
+                navigationState = { exam: null, subject: null, chapter: null };
+                currentScreen = 'examList';
+                saveNavigationState();
+                buildExamScreenContent();
+                showScreen('examList'); }
+
+            function bottomNavSubjects() { vibrate(); if (navigationState.exam) { selectExam(navigationState.exam); } else { bottomNavHome(); } }
+
+            function bottomNavChapters() { vibrate(); if (navigationState.subject && navigationState.exam) { selectSubject(navigationState.subject); } else if (navigationState.exam) { selectExam(navigationState.exam); } else { bottomNavHome(); } }
+
+            function bottomNavTests() { vibrate(); if (navigationState.chapter && navigationState.subject && navigationState
+                    .exam) { selectChapter(navigationState.chapter); } else if (navigationState.subject && navigationState.exam) { selectSubject(navigationState.subject); } else if (navigationState.exam) { selectExam(navigationState.exam); } else { bottomNavHome(); } }
+
+            function scrollToAdmin() { document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+                vibrate(); }
+
+            // ────── PULL-TO-REFRESH (Silent) ────────────────
+            var touchStartY = 0;
+            window.addEventListener('touchstart', function(e) { if (currentUser) touchStartY = e.touches[0]
+                    .clientY; }, { passive: true });
+            window.addEventListener('touchend', function(e) {
+                if (!currentUser) return;
+                var endY = e.changedTouches[0].clientY;
+                if (endY - touchStartY > 120) {
+                    silentRefreshData().then(() => {
+                        showMessage('🔄 Data refreshed', 'success');
+                    });
+                }
+            });
+
+            // ────── AUTO REFRESH (Every 60 seconds) ─────────
+            setInterval(function() {
+                if (currentUser && isOnline) {
+                    silentRefreshData();
+                }
+            }, 60000);
+
+            // ────── EXPOSE TO GLOBAL SCOPE ─────────────────
+            window.selectExam = selectExam;
+            window.selectSubject = selectSubject;
+            window.selectChapter = selectChapter;
+            window.goBackToExams = goBackToExams;
+            window.goBackToSubjects = goBackToSubjects;
+            window.goBackToChapters = goBackToChapters;
+            window.switchTabManual = switchTabManual;
+            window.loginNormal = loginNormal;
+            window.loginPaid = loginPaid;
+            window.loginAdmin = loginAdmin;
+            window.registerUser = registerUser;
+            window.approveUser = approveUser;
+            window.rejectUser = rejectUser;
+            window.addMockTest = addMockTest;
+            window.deleteMockTest = deleteMockTest;
+            window.addNotice = addNotice;
+            window.deleteNotice = deleteNotice;
+            window.showRegister = showRegister;
+            window.closeRegister = closeRegister;
+            window.logout = logout;
+            window.bottomNavHome = bottomNavHome;
+            window.bottomNavSubjects = bottomNavSubjects;
+            window.bottomNavChapters = bottomNavChapters;
+            window.bottomNavTests = bottomNavTests;
+            window.scrollToAdmin = scrollToAdmin;
+            window.vibrate = vibrate;
+            window.allowOnlyAlphabets = allowOnlyAlphabets;
+            window.openUpiPayment = openUpiPayment;
+
+            // ────── INITIAL LOAD ───────────────────────────
+            (async function() {
+                // First check if user was previously logged in
+                const savedUser = loadUserFromStorage();
+                if (savedUser) {
+                    currentUser = savedUser;
+                    // Pre-load cached data for instant display
+                    const cachedMocks = loadMocksFromStorage();
+                    const cachedNotices = loadNoticesFromStorage();
+                    if (cachedMocks.length > 0) globalMocks = cachedMocks;
+                    if (cachedNotices.length > 0) displayNotices(cachedNotices);
+                    loadNavigationState();
+                    afterLogin();
+                } else {
+                    // Load notices for non-logged-in users
+                    var initRes = await callBackend('getNotices');
+                    if (initRes.success && initRes.notices) {
+                        displayNotices(initRes.notices);
+                        saveNoticesToStorage(initRes.notices);
+                    } else {
+                        const cachedNotices = loadNoticesFromStorage();
+                        if (cachedNotices.length > 0) {
+                            displayNotices(cachedNotices);
+                        } else {
+                            document.getElementById('noticesList').innerHTML =
+                                '<div class="notice-item">📡 Waiting for backend connection…</div>';
+                        }
+                    }
+                }
+            })();
+        })();
+    </script>
+</body>
+</html>
